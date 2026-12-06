@@ -99,3 +99,15 @@ for sentence, condition in pilot:
 
 cfg.pilot_end_screen.present()
 experiment.keyboard.wait(keys=[xpy.misc.constants.K_SPACE])  # pause until spacebar is pressed to start the experiment
+
+## Main experiment
+results = []   # kept for the plot at the end
+trial_id = 0
+for b, block in enumerate(blocks):
+    for sentence, condition in block:
+        trial_id += 1
+        expected, response, accuracy, rt_ms = run_trial(sentence, condition)
+
+        experiment.data.add([b + 1, trial_id, condition, sentence, expected, response, accuracy, rt_ms])
+        experiment.data.save()
+        results.append((condition, accuracy, rt_ms))
