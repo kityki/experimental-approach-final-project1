@@ -17,3 +17,9 @@ for screen in [cfg.cross_bars_screen, cfg.bars_screen, cfg.sentence_screen, cfg.
 
 cfg.fixation_cross.plot(cfg.cross_bars_screen)
 cfg.mask.plot(cfg.waiting_answer_screen)
+
+# Screens preloading
+# (sentence_screen is not preloaded: it is the template that gets a new sentence in every trial)
+for screen in [cfg.welcome_screen, cfg.instructions_screen, cfg.cross_bars_screen, cfg.bars_screen, cfg.waiting_answer_screen,
+               cfg.green_dot, cfg.red_dot, cfg.pilot_end_screen, cfg.intertblock_screen, cfg.finals_greetings_screen]:
+    screen.preload()
