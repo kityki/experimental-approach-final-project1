@@ -122,3 +122,25 @@ cfg.finals_greetings_screen.present()
 experiment.clock.wait(cfg.finals_greetings_screen_duration)
 subject = experiment.subject
 xpy.control.end()
+
+# accuracy and RT mean per condition
+mean_accuracy = []
+mean_rt = []
+for condition in [cfg.condition1, cfg.condition2]:
+    accuracies = [acc for c, acc, rt in results if c == condition]
+    rts = [rt for c, acc, rt in results if c == condition and acc == 1]   # RT of correct answers only
+    mean_accuracy.append(100 * sum(accuracies) / len(accuracies))
+    mean_rt.append(sum(rts) / len(rts) if rts else 0)
+
+## Plotting
+
+fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(8, 4))
+ax1.bar([cfg.condition1, cfg.condition2], mean_accuracy)
+ax1.set_ylabel("Accuracy (%)")
+ax1.set_ylim(0, 100)
+ax2.bar([cfg.condition1, cfg.condition2], mean_rt)
+ax2.set_ylabel("Mean RT, correct answers (ms)")
+fig.suptitle(f"Subject {subject}")
+fig.tight_layout()
+fig.savefig(f"data/results_subject_{subject}.png")
+plt.show()
