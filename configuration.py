@@ -54,3 +54,15 @@ bar_below = xpy.stimuli.Line(start_point=(0, -20), end_point=(0, -40),
 mask = xpy.stimuli.TextLine("################", text_colour=color_white)
 red_dot = xpy.stimuli.Circle(radius=30, position=(0, 0), colour=color_red)
 green_dot = xpy.stimuli.Circle(radius=30, position=(0, 0), colour=color_green)
+
+## Timing in milliseconds
+welcome_screen_duration = 6000
+cross_bars_screen_duration = 500
+bars_screen_duration = 300
+trial_screen_duration = 200
+dot_screen_duration = 700
+finals_greetings_screen_duration = 10000
+interblock_screen_duration = 30000
+
+# Expyriment adds the subject_id column by itself
+variable_names = ["block", "trial_id", "condition", "sentence", "expected_response", "response", "accuracy", "rt_ms"]
