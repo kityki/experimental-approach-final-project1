@@ -92,3 +92,10 @@ experiment.clock.wait(cfg.welcome_screen_duration)
 
 cfg.instructions_screen.present()
 experiment.keyboard.wait(keys=[xpy.misc.constants.K_SPACE])
+
+## 20 trials pilot (not saved)
+for sentence, condition in pilot:
+    run_trial(sentence, condition)
+
+cfg.pilot_end_screen.present()
+experiment.keyboard.wait(keys=[xpy.misc.constants.K_SPACE])  # pause until spacebar is pressed to start the experiment
