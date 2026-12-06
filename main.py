@@ -77,3 +77,9 @@ random.shuffle(scrambled)
 pilot = pseudo_shuffle(normal[:10] + scrambled[:10])
 normal = normal[10:]
 scrambled = scrambled[10:]
+
+# 5 blocks of 40 trials (20 normal + 20 scrambled)
+blocks = []
+for b in range(5):
+    block = normal[b*20:(b+1)*20] + scrambled[b*20:(b+1)*20]
+    blocks.append(pseudo_shuffle(block))
