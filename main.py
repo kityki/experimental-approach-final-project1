@@ -24,7 +24,6 @@ for screen in [cfg.welcome_screen, cfg.instructions_screen, cfg.cross_bars_scree
                cfg.green_dot, cfg.red_dot, cfg.pilot_end_screen, cfg.intertblock_screen, cfg.finals_greetings_screen]:
     screen.preload()
 
-
 def pseudo_shuffle(sentences):
     """Shuffle until no condition appears 4 times in a row."""
     while True:
@@ -34,3 +33,9 @@ def pseudo_shuffle(sentences):
             pattern += condition[0]
         if "nnnn" not in pattern and "ssss" not in pattern:   # n = normal, s = scrambled
             return sentences
+
+
+def get_response():
+    key, rt_ms = experiment.keyboard.wait(keys=list(cfg.Response_keys))
+    return cfg.Response_keys[key], rt_ms
+
