@@ -23,3 +23,14 @@ cfg.mask.plot(cfg.waiting_answer_screen)
 for screen in [cfg.welcome_screen, cfg.instructions_screen, cfg.cross_bars_screen, cfg.bars_screen, cfg.waiting_answer_screen,
                cfg.green_dot, cfg.red_dot, cfg.pilot_end_screen, cfg.intertblock_screen, cfg.finals_greetings_screen]:
     screen.preload()
+
+
+def pseudo_shuffle(sentences):
+    """Shuffle until no condition appears 4 times in a row."""
+    while True:
+        random.shuffle(sentences)
+        pattern = ""
+        for sentence, condition in sentences:
+            pattern += condition[0]
+        if "nnnn" not in pattern and "ssss" not in pattern:   # n = normal, s = scrambled
+            return sentences
