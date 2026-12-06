@@ -34,8 +34,36 @@ def pseudo_shuffle(sentences):
         if "nnnn" not in pattern and "ssss" not in pattern:   # n = normal, s = scrambled
             return sentences
 
-
 def get_response():
     key, rt_ms = experiment.keyboard.wait(keys=list(cfg.Response_keys))
     return cfg.Response_keys[key], rt_ms
 
+def run_trial(sentence, condition):
+    """Present one trial and return the results"""
+
+    screen = cfg.sentence_screen.copy()   # fresh copy, so sentences don't pile up
+    xpy.stimuli.TextLine(sentence, text_colour=cfg.color_white).plot(screen)
+    screen.preload()
+
+    cfg.cross_bars_screen.present()
+    experiment.clock.wait(cfg.cross_bars_screen_duration)
+
+    cfg.bars_screen.present()
+    experiment.clock.wait(cfg.bars_screen_duration)
+
+    screen.present()
+    experiment.clock.wait(cfg.trial_screen_duration)
+
+    cfg.waiting_answer_screen.present()
+    response, rt_ms = get_response()
+
+    expected = "correct" if condition == cfg.condition1 else "incorrect"
+    accuracy = int(response == expected)   # 1 = right answer, 0 = wrong answer
+
+    if accuracy == 1:
+        cfg.green_dot.present()
+    else:
+        cfg.red_dot.present()
+    experiment.clock.wait(cfg.dot_screen_duration)
+
+    return expected, response, accuracy, rt_ms
