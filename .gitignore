@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.pyc
+
+# Virtual environments
+.venv/
+venv/
+
+# Experiment output 
+events/
+
+# macOS
+.DS_Store
+
+# Editor
+.vscode/
