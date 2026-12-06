@@ -116,3 +116,9 @@ for b, block in enumerate(blocks):
     if b < len(blocks) - 1:
         cfg.intertblock_screen.present()
         experiment.clock.wait(cfg.interblock_screen_duration)
+
+# Experiment end
+cfg.finals_greetings_screen.present()
+experiment.clock.wait(cfg.finals_greetings_screen_duration)
+subject = experiment.subject
+xpy.control.end()
