@@ -111,3 +111,8 @@ for b, block in enumerate(blocks):
         experiment.data.add([b + 1, trial_id, condition, sentence, expected, response, accuracy, rt_ms])
         experiment.data.save()
         results.append((condition, accuracy, rt_ms))
+
+    # Pause between blocks
+    if b < len(blocks) - 1:
+        cfg.intertblock_screen.present()
+        experiment.clock.wait(cfg.interblock_screen_duration)
