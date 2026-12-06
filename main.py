@@ -67,3 +67,13 @@ def run_trial(sentence, condition):
     experiment.clock.wait(cfg.dot_screen_duration)
 
     return expected, response, accuracy, rt_ms
+
+# Blocks and trials seetings
+normal = [(sentence, cfg.condition1) for sentence in cfg.normal_column]
+scrambled = [(sentence, cfg.condition2) for sentence in cfg.scrambled_column]
+random.shuffle(normal)
+random.shuffle(scrambled)
+
+pilot = pseudo_shuffle(normal[:10] + scrambled[:10])
+normal = normal[10:]
+scrambled = scrambled[10:]
