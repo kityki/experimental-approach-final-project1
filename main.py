@@ -83,3 +83,12 @@ blocks = []
 for b in range(5):
     block = normal[b*20:(b+1)*20] + scrambled[b*20:(b+1)*20]
     blocks.append(pseudo_shuffle(block))
+
+# Experiment start
+xpy.control.start(skip_ready_screen=True)
+
+cfg.welcome_screen.present()
+experiment.clock.wait(cfg.welcome_screen_duration)
+
+cfg.instructions_screen.present()
+experiment.keyboard.wait(keys=[xpy.misc.constants.K_SPACE])
